@@ -7,7 +7,8 @@ import { describe, expect, it } from "vitest";
 const PROTOCOL_VERSION = "2026-07-28";
 
 function callGreet(id: number, name: string): Promise<Response> {
-  return exports.default.fetch("https://example.com/mcp", {
+  // cf's generated types mark the default export as optional; our Worker always has one.
+  return exports.default!.fetch("https://example.com/mcp", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

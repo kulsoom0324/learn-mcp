@@ -44,6 +44,7 @@ The server is public and has no sign-in.
 ## Connected clients
 
 - Claude: added as a custom connector (`claude.png`).
+- Extra evidence: `inspector-live.png` shows the MCP Inspector calling `get_time`.
 - ChatGPT: not connected, because I'm on the Free plan and custom MCP servers need a paid plan.
 
 Practice: ___

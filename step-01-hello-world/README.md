@@ -152,6 +152,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Objects at module level live as long as the isolate, so concurrent requests share the server and its request state
 - **C.** Streamable HTTP reuses one connection for all clients and matches replies by request ID, which can collide
 - **D.** The tools were registered without an output schema, so the client cannot tell which response belongs to which call
+Ans:B
 
 **2.** A team wants its sales assistant to work in claude.ai on the web, in Claude Desktop and in ChatGPT, for every employee of a client company, with nothing installed on their laptops. Which design fits? *Choose one.*
 
@@ -159,6 +160,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** A remote server on the legacy HTTP+SSE transport, so older Claude Desktop builds connect without changes
 - **C.** A remote server that ChatGPT reaches by URL, with an MCPB bundle for Claude Desktop and claude.ai users
 - **D.** A remote server reached over Streamable HTTP at an HTTPS `/mcp` URL, added once as a connector in each AI app
+Ans:D
 
 **3.** A developer has just deployed a new MCP server, and Claude can't use its tools. They don't yet know whether the fault is in the server or in the connector setup. What should they do first? *Choose one.*
 
@@ -166,6 +168,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Remove the connector from Claude and add it again, because a fresh connection usually clears a failed setup
 - **C.** Rewrite the tool descriptions so that Claude is more likely to call them when the user asks for something
 - **D.** Redeploy the Worker with a newer compatibility date, so the runtime picks up the latest MCP support
+Ans:A
 
 **4.** A tutorial shows an MCP client that sends `initialize`, stores an `Mcp-Session-Id` header and reuses it on every call. A developer is building a server to the 2026-07-28 specification. What should the server do about sessions? *Choose one.*
 
@@ -173,6 +176,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Keep a map of session IDs in module scope, and clear entries that have not been used for an hour
 - **C.** Keep no session: each request carries its protocol version and client capabilities, and any copy can answer it
 - **D.** Pin each session to one Durable Object, so every request from that client reaches the same instance
+Ans:C
 
 **5.** A server has two tools, `greet` and `get_time`. When users ask "what time is it in Lahore?", the model often calls `greet`. Both tools work when called directly. Which change most directly fixes the choice? *Choose one.*
 
@@ -180,6 +184,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Add a server instruction listing example questions for each tool, and leave both tool descriptions unchanged
 - **C.** Set `readOnlyHint` on `get_time` only, so that the model prefers it for any question that just reads information
 - **D.** Add a `category` field to each tool's output schema, so that the model learns which tool answers time questions
+Ans:A
 
 **6.** A learner asks Claude Code to scaffold a Worker. The first deploy fails with an error saying the `compatibilityDate` is in the future. The learner works in Karachi, and it is 2 a.m. local time. What went wrong? *Choose one.*
 
@@ -187,6 +192,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Compatibility dates must match the date in the account's region, which Cloudflare sets when the account is created
 - **C.** The date was set from the local calendar, which is ahead of UTC, so set `compatibilityDate` to today's date in UTC
 - **D.** The date must be the release date of the installed `cf` version, which the project's lockfile pins
+Ans:C
 
 **7.** A developer gives Claude Code a large first task in an unfamiliar repository: "build the MCP server and deploy it". Which way of working best limits the damage a wrong assumption could do? *Choose one.*
 
@@ -194,6 +200,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Ask for a plan first, read it against the step's requirements, and approve edits before they are made
 - **C.** Let it edit and test freely, but require approval for the final `cf deploy` command only
 - **D.** Split it into small prompts run one after another, and accept each result as soon as its tests pass
+Ans:B
 
 **8.** A learner opens the Code tab in Claude Desktop to build step 1. They want Claude to edit the files in their local fork and run `cf dev` on their own machine. What should they choose before sending the first message? *Choose one.*
 
@@ -201,6 +208,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** An SSH environment that points at the Cloudflare account which will host the Worker
 - **C.** Nothing, because every Code tab session works on whichever folder was opened last
 - **D.** The Local environment, then the fork's folder through the project folder control
+Ans:D
 
 **9.** A student must prove that their stateless server never mixes users' data. Which test gives the strongest evidence? *Choose one.*
 
@@ -208,6 +216,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Sending 20 concurrent `tools/call` requests with different names, and checking each reply has its own name
 - **C.** Running the tests against `cf dev` with one test user, and checking every tool returns the right shape
 - **D.** Turning on Workers logs, and confirming that each request in the traces carries a different request ID
+Ans:B
 
 **10.** A client asks why its MCP server should run on Cloudflare Workers rather than on one always-on virtual machine. The server will get a few calls a day at first and may grow fast. Which reason best fits this client? *Choose one.*
 
@@ -215,6 +224,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Workers keep each user's recent data in memory between calls, so the database gets fewer reads as it grows
 - **C.** Workers start fast, scale with demand and cost almost nothing when idle, with no machine for the client to run
 - **D.** Workers give each request a reserved CPU core and memory, so response times stay flat however many calls arrive
+Ans:C
 
 **11.** A teammate says, "Claude is the MCP server, and our Worker is the client that calls it." Which description of the roles is right? *Choose one.*
 
@@ -222,6 +232,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Claude is the server, because it receives the user's message and serves the model's answer back
 - **C.** Claude Desktop is the client and claude.ai is the host, so each Claude surface plays a different role
 - **D.** Claude is the host running an MCP client, and the Worker is the server that offers the tools
+Ans:D
 
 **12.** A learner added their server as a custom connector in claude.ai on their laptop. They also want to call the tool from the Claude app on their phone. What do they need to do? *Choose one.*
 
@@ -229,6 +240,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Deploy a second copy of the Worker for phones, as a mobile app can't reach the `workers.dev` URL the browser uses
 - **C.** Nothing: a custom connector added once to the Claude account also works in Desktop or the mobile apps
 - **D.** Package the server as an MCPB bundle and install it on the phone, as the mobile apps can only run local servers
+Ans:C
 
 **13.** A client wants a tool that reads files in a folder on each employee's laptop. Their sales assistant already runs as a remote server on Cloudflare Workers. What fits the laptop-files job? *Choose one.*
 
@@ -236,6 +248,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** A new tool on the Worker that takes a file path, so the model can pass in the path the employee types
 - **C.** A Durable Object for each employee that mirrors the folder, giving strongly consistent state per person
 - **D.** The same Worker over Streamable HTTP with a longer timeout, so it has time to read the larger files
+Ans:A
 
 **14.** The server runs locally with `npm run dev`, and the learner wants to see the tool list and call `greet` before deploying. What should they do? *Choose one.*
 
@@ -243,6 +256,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** Deploy first and add the server in Claude, as the Inspector can only connect to servers on a public HTTPS URL
 - **C.** Open the local `/mcp` URL in a browser tab, as a plain GET request to it returns the tools the server registered
 - **D.** Ask Claude Code whether the tools look right, as it can read the code and predict how a client would call them
+Ans:D
 
 **15.** Under the 2026-07-28 specification, a client wants to know whether a server supports MCP Apps before it shows a widget. How does it find out? *Choose one.*
 
@@ -250,6 +264,7 @@ Review the code for anything unclear or unnecessary. Then write a short NOTES.md
 - **B.** It reads the `Mcp-Session-Id` header from the first response, which lists the features the server has turned on
 - **C.** It calls each tool once with a test argument, then treats any tool that returns a widget as an MCP Apps tool
 - **D.** It can ask the server with `server/discover`, and every request it sends carries the client's own capabilities in `_meta`
+Ans:B
 
 ### Answers
 

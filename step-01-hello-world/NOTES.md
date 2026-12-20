@@ -47,8 +47,7 @@ The server is public and has no sign-in.
 - Extra evidence: `inspector-live.png` shows the MCP Inspector calling `get_time`.
 - ChatGPT: not connected, because I'm on the Free plan and custom MCP servers need a paid plan.
 
-Practice: ___
-
+Practice: Built and tested a local MCP server using TypeScript and Cloudflare Workers. Implemented and tested the greet and get_time tools using MCP Inspector CLI. Verified tool discovery, input schemas, structured responses, and invalid timezone error handling. Connected the server to Claude as a custom connector.
 ## Reflection
 
 -    What I learned: 

@@ -1,0 +1,18 @@
+{
+  // TypeScript only type-checks this project. cf builds the code with Cloudflare's
+  // Vite plugin, so tsc never writes JavaScript (noEmit).
+  "compilerOptions": {
+    "target": "es2024",
+    "lib": ["es2024"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    // Workers runtime types and this Worker's Env come from `cf workers types`
+    // (written to .cloudflare/types and listed in "include" below).
+    "types": ["node", "@cloudflare/vitest-plugin/types"]
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts", "vitest.config.ts", "vite.config.ts", "cloudflare.config.ts", ".cloudflare/types"]
+}
